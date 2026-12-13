@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 
+const fields = [
+  { id: "name", label: "Name", type: "text", placeholder: "Your name" },
+  { id: "email", label: "Email", type: "email", placeholder: "you@example.com" },
+];
+
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,71 +39,73 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="card p-8 text-center">
-        <div className="text-4xl mb-4">✉️</div>
-        <h3 className="text-xl font-semibold mb-2 text-ink">Message Sent!</h3>
-        <p className="text-muted">Thanks for reaching out. I&apos;ll get back to you soon.</p>
-        <button onClick={() => setStatus("idle")} className="btn-secondary mt-6">
-          Send Another
+      <div className="self-start border-t border-ink pt-6">
+        <h3 className="font-serif text-3xl leading-none">Message sent.</h3>
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
+          Thanks for reaching out — I&apos;ll reply as soon as I can.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="btn mt-8"
+        >
+          Write another
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-ink mb-1">
-          Name <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="text"
-          id="name"
-          required
-          value={formData.name}
-          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors"
-          placeholder="Your name"
-        />
+    <form onSubmit={handleSubmit} className="self-start">
+      <p className="eyebrow mb-6">Send a message</p>
+
+      <div className="space-y-6">
+        {fields.map((field) => (
+          <div key={field.id}>
+            <label htmlFor={field.id} className="eyebrow block text-ink">
+              {field.label} <span className="text-accent">*</span>
+            </label>
+            <input
+              type={field.type}
+              id={field.id}
+              name={field.id}
+              required
+              value={formData[field.id]}
+              onChange={handleChange}
+              placeholder={field.placeholder}
+              className="field mt-1"
+            />
+          </div>
+        ))}
+
+        <div>
+          <label htmlFor="message" className="eyebrow block text-ink">
+            Message <span className="text-accent">*</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows={4}
+            value={formData.message}
+            onChange={handleChange}
+            placeholder="What are you working on?"
+            className="field mt-1 resize-none"
+          />
+        </div>
       </div>
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-ink mb-1">
-          Email <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="email"
-          id="email"
-          required
-          value={formData.email}
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors"
-          placeholder="your@email.com"
-        />
-      </div>
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-ink mb-1">
-          Message <span className="text-red-500">*</span>
-        </label>
-        <textarea
-          id="message"
-          required
-          rows={5}
-          value={formData.message}
-          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-colors resize-none"
-          placeholder="Your message..."
-        />
-      </div>
+
       <button
         type="submit"
         disabled={status === "sending"}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn-invert mt-8 w-full"
       >
-        {status === "sending" ? "Sending..." : "Send Message"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
+
       {status === "error" && (
-        <p className="text-sm text-red-500 text-center">
-          Failed to send. Please try again or email me directly.
+        <p className="mt-4 text-[0.8125rem] leading-relaxed text-accent">
+          That didn&apos;t go through. Try again, or email me directly.
         </p>
       )}
     </form>

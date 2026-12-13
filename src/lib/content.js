@@ -219,4 +219,4 @@ export const hobbies = [
   { emoji: "✈️", label: "Exploring new places and traveling" },
 ];
 
-export const currentYear = "2025";
+export const currentYear = String(new Date().getFullYear());

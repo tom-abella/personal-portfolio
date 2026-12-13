@@ -1,57 +1,106 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #0f172a;
-  --color-ink: #f1f5f9;
-  --color-brand: #818cf8;
-  --color-brand-light: #a5b4fc;
-  --color-brand-dark: #6366f1;
-  --color-accent: #22d3ee;
-  --color-muted: #94a3b8;
-  --color-card: #1e293b;
-  --color-border: #334155;
+  --color-paper: light-dark(#faf7f0, #111214);
+  --color-tint: light-dark(#efe8da, #191a1d);
+  --color-ink: light-dark(#17150f, #eceae6);
+  --color-muted: light-dark(#6b6357, #94938f);
+  --color-rule: light-dark(#dbd2c1, #282a2e);
+  --color-accent: light-dark(#a8371c, #c8a24a);
 }
 
-html {
-  scroll-behavior: smooth;
+/* next/font sets its variables on <body>, so these must be inlined into utilities. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-}
+@layer base {
+  :root {
+    color-scheme: light;
+  }
 
-::selection {
-  background-color: var(--color-brand);
-  color: var(--color-paper);
+  /* Chosen theme wins; otherwise follow the OS, which sets color-scheme above. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
-  .section-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
   }
 
-  .section-title {
-    @apply text-3xl sm:text-4xl font-bold mb-2 text-ink;
+  .eyebrow {
+    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted;
   }
 
-  .section-subtitle {
-    @apply text-muted text-lg mb-12;
+  .link {
+    @apply text-ink underline decoration-rule underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent;
   }
 
-  .card {
-    @apply bg-card rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow duration-300;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-ink px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-150 hover:bg-ink hover:text-paper;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-brand text-white font-medium rounded-xl hover:bg-brand-dark transition-colors duration-200;
+  .btn-invert {
+    @apply inline-flex items-center justify-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-paper transition-colors duration-150 hover:border-accent hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40;
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-brand text-brand font-medium rounded-xl hover:bg-brand hover:text-white transition-colors duration-200;
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    background: transparent;
+    padding: 0.6rem 0;
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
   }
 
-  .tag {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-brand/10 text-brand;
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 55%, transparent);
+  }
+
+  .field:focus {
+    border-bottom-color: var(--color-accent);
+    outline: none;
   }
 }
