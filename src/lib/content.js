@@ -119,6 +119,15 @@ export const projects = [
     image: "/projects/hati-screenshot.png",
   },
   {
+    title: "Hati for iPhone",
+    description:
+      "Native SwiftUI companion app for Hati with a WidgetKit extension that puts the monthly budget on the Home Screen in small, medium, and large sizes. Covers the monthly overview, bills and salary plans, accounts, transactions, credit cards and installments, and payment reminders — with offline-first queuing, local notifications, and sync to the same Supabase backend as the web app.",
+    metrics: "Native iOS · SwiftUI + WidgetKit",
+    tech: ["Swift", "SwiftUI", "WidgetKit", "Supabase"],
+    github: "https://github.com/tom-abella/hati-ios",
+    image: "/projects/hati-ios-banner.png",
+  },
+  {
     title: "Our Little World",
     description:
       "An in-progress, RPG-inspired personal gift that tells a story through exploration and collectible memories. Built with a custom canvas-based game world and touch controls.",
