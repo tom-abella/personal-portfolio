@@ -128,6 +128,16 @@ export const projects = [
     image: "/projects/hati-ios-banner.png",
   },
   {
+    title: "Waypoint",
+    description:
+      "A shared place log for two people. Log the stops you visited, rate each one on your own, mark whether you'd go back, keep an Up next list, and get suggestions for somewhere new powered by OpenStreetMap.",
+    metrics: "Shared place log · OpenStreetMap search",
+    tech: ["Next.js", "React", "Supabase", "TanStack Query", "Tailwind CSS"],
+    github: "https://github.com/tom-abella/waypoint",
+    live: "https://waypoint-log.vercel.app",
+    image: "/projects/waypoint-screenshot.png",
+  },
+  {
     title: "Our Little World",
     description:
       "An in-progress, RPG-inspired personal gift that tells a story through exploration and collectible memories. Built with a custom canvas-based game world and touch controls.",
