@@ -111,8 +111,7 @@ export const projects = [
   {
     title: "Hati",
     description:
-      "An in-progress personal finance prototype for tracking income, expenses, cards, and reminders, with local-first storage and an OCR-assisted transaction entry flow.",
-    metrics: "In progress · Early prototype",
+      "A personal finance app for tracking income, expenses, cards, and reminders, with local-first storage and an OCR-assisted transaction entry flow.",
     tech: ["Next.js", "Supabase", "IndexedDB", "Tesseract.js"],
     github: "https://github.com/tom-abella/Hati",
     live: "https://hatibudgeting.vercel.app",
@@ -141,7 +140,7 @@ export const projects = [
     title: "Our Little World",
     description:
       "An in-progress, RPG-inspired personal gift that tells a story through exploration and collectible memories. Built with a custom canvas-based game world and touch controls.",
-    metrics: "In progress · Personal project",
+    metrics: "Ongoing · Personal project",
     tech: ["Next.js", "React", "Canvas", "Zustand"],
     github: "https://github.com/tom-abella/our-little-world",
     live: "https://tamlittleworld.vercel.app",
